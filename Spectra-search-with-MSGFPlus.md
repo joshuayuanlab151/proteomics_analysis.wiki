@@ -10,7 +10,7 @@ unzip MSGFPlus_v20210322.zip
 A `MSGFPlus.jar` file should be inside the unzip folder and this is the program to run msgfplus search. [Click here for MSGFPlus documentation](https://msgfplus.github.io/msgfplus/).
 
 ### Search spectra with MSGFPlus
-MSGFPlus can take inputs as `.mzML`,`.mgf`,`ms2`...however, it is recommend to use `.mzML` format all the time. Follow the [format convert documentation]() to convert raw file into `.mzML`. MSGFPlus output results as `.mzid` format, which cannot be used for the next step of percolator. To use percolator after MSGFPlus search, which increases the accuracy and number of peptide-spectra matches [reference](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3975676/), we follow the [percolator manual](https://github.com/percolator/percolator/wiki/Interface#converters) that convert msgf+ output to tab separated table and it needs target and decoy matches separately.
+MSGFPlus can take inputs as `.mzML`,`.mgf`,`ms2`...however, it is recommend to use `.mzML` format all the time. Follow the [format convert documentation]() to convert raw file into `.mzML`. MSGFPlus output results as `.mzid` format, which cannot be used for the next step of percolator. To use percolator after MSGFPlus search, which increases the accuracy and number of peptide-spectra matches ([reference](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3975676/)), we follow the [percolator manual](https://github.com/percolator/percolator/wiki/Interface#converters) that convert msgf+ output to tab separated table and it needs target and decoy matches separately.
 
 **Create decoy database as a separately fasta**   
 Here we use OpenMS installed as a module in the HPRC
@@ -94,3 +94,4 @@ To check your job status, type:
 ```bash
 squeue -u username
 ```
+**Note!** `-inst 1` means the search is using high-resolution Orbitrap instrument. It detected very few protein IDs. Later we changed it to `-inst 0` for a low-resolution MS/MS search.
