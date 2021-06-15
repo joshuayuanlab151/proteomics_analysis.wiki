@@ -38,5 +38,5 @@ These percolator output files will be generated.
 `percolator.params.txt` – a file containing the name and value of all parameters for the current operation.     
 `percolator.log.txt` – a log file containing a copy of all messages that were printed to standard error.        
 
-We use `percolator.target.psms.txt` for [spectral count]().      
+We use `percolator.target.psms.txt` for [spectral count](https://github.com/joshuayuanlab151/proteomics_analysis/wiki/Spectral-count).      
 
