@@ -1,0 +1,25 @@
+Welcome to the proteomics_analysis wiki!
+
+**New member notes:**
+* Set up your HPC account at: https://hprc.tamu.edu/apply/.   
+* If you are not familiar with Linux/Unix system, [a unix tutorial](https://swcarpentry.github.io/shell-novice/) is good to learn.  
+
+### Let's get started with HPRC!       
+[[Log in to HPRC]]
+
+### LC-MS/MS analysis pipeline
+[[Converting MS file formats]]
+
+[[Spectra search with Crux]]
+
+[[Spectra search with MSGFPlus]]
+
+[[Spectra search with MSAmanda]]
+
+### Target identification
+[[Percolator]]
+
+[[Percolator with Crux]]
+
+### Quantification
+[[Spectral count]]
