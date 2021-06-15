@@ -1,0 +1,63 @@
+## Crus installation
+
+## Upload file to HPRC
+```bash
+cd $SCRATCH # go to your working directory
+mkdir data # create a new folder called 'data'
+cd data # go into data folder
+pwd # get the path of this folder
+```
+Open another terminal and direct to the folder you save your `.ms2` or `.raw` files. Transfer files:
+```bash
+# In your local computer
+scp /path/to/your/data/*ms2 username@terra.tamu.edu:/path/of/hprc/data/folder
+```
+If you need to transfer many runs and samples, the TAMU HPRC manual page recommends using `rsync` instead of `scp`.
+```bash
+rsync -a /path/to/your/data/ username@terra.tamu.edu:/path/of/hprc/data/folder
+```
+## Peptide identification
+### Build database index
+```bash
+$SCRATCH/software/crux-4.0.Linux.x86_64/bin/crux tide-index --decoy-format protein-reverse ../database/11801db_cont.fasta IndexFile_noclip --overwrite T --clip-nterm-methionine T --mods-spec C+57.02146
+```
+It takes a few seconds. 
+
+HPRC login node will not run jobs that require large memory or runtime > 1 hour. We write a batch job script and submit to batch system. Please follow [this instruction](https://hprc.tamu.edu/wiki/Terra:Batch_Processing_SLURM).
+
+Let's create a `tide_search.batch` file, and put in the following scripts.
+### Tide-search
+```bash
+#!/bin/bash
+##ENRONMENT SETTINGS; CHANGE WITH CAUTION
+#SBATCH --export=NONE                #Do not propagate environment
+#SBATCH --get-user-env=L             #Replicate login environment
+
+##NECESSARY JOB SPECIFICATIONS
+#SBATCH --job-name=TideSearch       #Set the job name to "JobExample1"
+#SBATCH --time=05:00:00              #Set the wall clock limit to 1hr and 30min
+#SBATCH --ntasks=1                   #Request 1 task
+#SBATCH --mem=8G                  #Request 8G per node
+#SBATCH --output=out.%j      #Send stdout/err to "out.[jobID]"
+
+cd $SCRATCH/analysis_June21/1_search
+
+$SCARTCH/software/crux-4.0.Linux.x86_64/bin/crux tide-search --compute-sp T --concat T --precursor-window 50 --output-dir search_out ../../data/*ms2 ../IndexFile
+```
+Submit the batch job:
+```bash
+sbatch tide_search.batch
+```
+This step takes 2.5 - 3 hours for a database with 2500+ proteins. Here I am testing it in 1 thread, crux let you input the number of threads you want to use by `--num-threads [integer]`. More threads will speed up the job.
+
+### Percolator
+Percolator is a semi-supervised machine learning approach to identify the target PSM from the target-decoy database. Crux integrated the percolator into their program and directly takes tide-search results as input.
+```bash
+cd search_out
+$SCRATCH/software/crux-4.0.Linux.x86_64/bin/crux percolator --test-fdr 0.01 --train-fdr 0.01 --search-input concatenated --overwrite T --output-dir ./ tide-search.txt
+```
+This takes about 5 mins.
+
+**Crux percolator can also take `.sqt` files output from ProLuCID**
+
+Follow this documentation to run percolator with ProluCID results: [[Percolator with sqt]].
