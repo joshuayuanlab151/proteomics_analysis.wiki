@@ -19,7 +19,7 @@ Welcome to the proteomics_analysis wiki!
 ### Target identification
 [[Percolator]]
 
-[[Percolator with Crux]]
+[Percolator with Crux](https://github.com/joshuayuanlab151/proteomics_analysis/wiki/Spectra-search-with-Crux#percolator)
 
 ### Quantification
 [[Spectral count]]
