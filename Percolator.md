@@ -56,4 +56,4 @@ Now we can run percolator using this `pin.tsv`.
 INFO: Elapsed time: 74.2 s
 INFO: Finished crux percolator.
 
-### [Spectral count](https://github.tamu.edu/YUAN-LAB/Proteomics_pipeline/wiki/Spectral-count)
+### [Spectral count](https://github.com/joshuayuanlab151/proteomics_analysis/wiki/Spectral-count)
