@@ -19,7 +19,7 @@ rsync -a /path/to/your/data/ username@terra.tamu.edu:/path/of/hprc/data/folder
 ## Peptide identification
 ### Build database index
 ```bash
-$SCRATCH/software/crux-4.0.Linux.x86_64/bin/crux tide-index --decoy-format protein-reverse ../database/11801db_cont.fasta IndexFile_noclip --overwrite T --clip-nterm-methionine T --mods-spec C+57.02146
+$SCRATCH/software/crux-4.0.Linux.x86_64/bin/crux tide-index --decoy-format protein-reverse ../database/11801db_cont.fasta IndexFile --overwrite T --mods-spec C+57.02146
 ```
 It takes a few seconds. 
 
@@ -42,7 +42,12 @@ Let's create a `tide_search.batch` file, and put in the following scripts.
 
 cd $SCRATCH/analysis_June21/1_search
 
-$SCARTCH/software/crux-4.0.Linux.x86_64/bin/crux tide-search --compute-sp T --concat T --precursor-window 50 --output-dir search_out ../../data/*ms2 ../IndexFile
+$SCARTCH/software/crux-4.0.Linux.x86_64/bin/crux tide-search \
+--compute-sp T \
+--concat T \
+--precursor-window 50 \
+--mz-bin-width 1.0005079 \
+--output-dir search_out ../../data/*ms2 ../IndexFile
 ```
 Submit the batch job:
 ```bash
@@ -50,11 +55,13 @@ sbatch tide_search.batch
 ```
 This step takes 2.5 - 3 hours for a database with 2500+ proteins. Here I am testing it in 1 thread, crux let you input the number of threads you want to use by `--num-threads [integer]`. More threads will speed up the job.
 
+When using default `--mz-bin-width 0.02` for high-resolution MS/MS spectra, it outputs very few target PSMs with the default threshold. Then I found a suggestion on google discussion group: https://groups.google.com/g/crux-users/c/ro_QyFTYaPk/m/duwMxR6jBAAJ. It recommend change `--mz-bin-width` to 1.0005079 for low resolution spectra. And it worked better with the new parameter.
+
 ### Percolator
 Percolator is a semi-supervised machine learning approach to identify the target PSM from the target-decoy database. Crux integrated the percolator into their program and directly takes tide-search results as input.
 ```bash
 cd search_out
-$SCRATCH/software/crux-4.0.Linux.x86_64/bin/crux percolator --test-fdr 0.01 --train-fdr 0.01 --search-input concatenated --overwrite T --output-dir ./ tide-search.txt
+$SCRATCH/software/crux-4.0.Linux.x86_64/bin/crux percolator --test-fdr 0.1 --train-fdr 0.1 --search-input concatenated --overwrite T --output-dir ./ tide-search.txt
 ```
 This takes about 5 mins.
 
