@@ -23,7 +23,7 @@ Terminating.
 ```
 When looking at the make-pin.pin, there are 'nan' in the file that causes this error. After turning those `nan` into '0', the error went away.
 ```bash
-sed 's/nan\t/0/g' make-pin.pin > make-pin-fixed.pin
+sed 's/nan\t/0\t/g' make-pin.pin > make-pin-fixed.pin
 ```
 Now the fixed.pin file should be free of 'nan'. And run the percolator again with the make-pin-fixed.pin
 ```bash
