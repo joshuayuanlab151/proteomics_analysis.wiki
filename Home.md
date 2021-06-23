@@ -7,6 +7,8 @@ Welcome to the proteomics_analysis wiki!
 ### Let's get started with HPRC!       
 [[Log in to HPRC]]
 
+[[HPRC system notes]]
+
 ### LC-MS/MS analysis pipeline
 [[Converting MS file formats]]
 
@@ -14,7 +16,8 @@ Welcome to the proteomics_analysis wiki!
 
 [[Spectra search with MSGFPlus]]
 
-[[Spectra search with MSAmanda]]
+[[Spectra search with ProLuCID]]
+
 
 ### Target identification
 [[Percolator]]
