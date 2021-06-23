@@ -24,6 +24,8 @@ Welcome to the proteomics_analysis wiki!
 ### Target identification
 [[Percolator]]
 
+[Percolator with sqt](https://github.com/joshuayuanlab151/proteomics_analysis/wiki/Percolator-with-sqt)
+
 [Percolator with Crux](https://github.com/joshuayuanlab151/proteomics_analysis/wiki/Spectra-search-with-Crux#percolator)
 
 ### Quantification
