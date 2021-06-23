@@ -10,6 +10,8 @@ Welcome to the proteomics_analysis wiki!
 [[HPRC system notes]]
 
 ### LC-MS/MS analysis pipeline
+[[Database preparation]]
+
 [[Converting MS file formats]]
 
 [[Spectra search with Crux]]
