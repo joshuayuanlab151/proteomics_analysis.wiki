@@ -22,4 +22,30 @@ grep -c '>' output_proteome.fasta
 And you will know how many proteins get removed!
 
 ### Get contaminant sequence
-Two contaminant databases can be found:
+Two contaminant databases can be found from this site: http://www.matrixscience.com/help/seq_db_setup_contaminants.html.     
+One is from Max Planck with 250 sequences, and one is from global proteome machine with 116 sequences. They are both good to use.
+```bash
+# I used the one from Max Planck, download the file using the link from the website and transfer it to your cluster system
+# add 'contaminant' label to the protein ID, easier to filter in the downstream analysis
+sed 's/>/>contaminant_/g' contaminants.fasta > contaminants_fixed.fasta
+```
+
+### Create decoy database
+To search the spectra, we use target-decoy strategy for an accurate identification of the peptide matches. The proteome from your species of interest is the target sequence, and we need to create decoy (usually is reversed sequence of the target sequence) database.   
+**Important Note!** Some proteome has a star symbol '*' at the end of the sequence to indicate stop codon. The search software and protein identification software don't like it. We need to make sure there is no stars in the file, to check the file, do:
+```bash
+head your_protein.fasta
+```
+You can see if the protein sequences end with "*". If no, the file is good to go nest step, if yes, we need to remove the stars:
+```bash
+sed 's/*//g' your_protein.fasta > your_protein.nostop.fasta
+```
+We use this fasta file without stars to generate target-decoy database using 'DecoyDatabase' program from `OpenMS`.
+```bash
+# generate a target-decoy database using reversed sequence
+module load OpenMS
+DecoyDatabase -in your_protein.nostop.fasta contaminants_fixed.fasta -out output_protein_decoy.fasta -decoy_string decoy_
+```
+This will concatenate your species proteome and contaminant sequences together to make the decoy database. The output file has both target and reversed sequences. 
+
+We will use this output fasta file as protein database to [run ProLuCID search](https://github.com/joshuayuanlab151/proteomics_analysis/wiki/Spectra-search-with-ProLuCID)
