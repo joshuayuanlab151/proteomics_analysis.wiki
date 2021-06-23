@@ -85,7 +85,7 @@ If transferring a folder, use:
 ```bash
 scp -r /path/of/the/foler /destination/folder
 ```
-The HPRC system recommend use `rsync` to transfer big files or the folds contain so many files. The advantage of `rsync` is that if the transferring break up duo to internet connection or other issues, when you run it again, it will pick up at the place it broke. `scp` will start from scratch. 
+The HPRC system recommend use `rsync` to transfer big files or the folds contain so many files. The advantage of `rsync` is that if the transferring break up due to bad internet connection or other issues, when you run it again, it will pick up at the place it left. `scp` will start from the beginning. 
 ```bash
 # rsync one file
 rsync sourse_file destination_folder
