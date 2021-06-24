@@ -64,7 +64,7 @@ cd $SCRATCH/projects/Irpex_proteome/analysis_June16-2021
 
 module load Java # the running nodes don't have java automatcially, need to set it up first.
 
-java -Xmx500M -jar /scratch/user/jialiyu/software/prolucid13/ProLuCID1_3.jar \
+java -Xmx500M -jar $SCRATCH/software/prolucid13/ProLuCID1_3.jar \
 $SCRATCH/projects/Irpex_proteome/data/12142020-cnf-1/ms2/ \ # the directory of ms2 files
 ./search.xml \ # the setting files with database path and setting parameters
 20 # the number of threads
