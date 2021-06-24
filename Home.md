@@ -9,6 +9,8 @@ Welcome to the proteomics_analysis wiki!
 
 [[HPRC system notes]]
 
+[[Writing batch job scripts]]
+
 ### LC-MS/MS analysis pipeline
 [[Database preparation]]
 
