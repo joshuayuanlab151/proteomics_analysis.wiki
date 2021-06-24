@@ -8,6 +8,8 @@ In username box, put your netID. And click 'OK'. You will be prompt to a termina
 
 The it will prompt for Duo Two Factor Authentication, type 1 and hit 'Enter', a Duo push in your App will ask you to confirm. Then you are in the HPRC! 
 
+Please [refer this for MobaXterm usage](https://hprc.tamu.edu/wiki/HPRC:MobaXterm)!
+
 Your screen will print something like this: 
 ```txt
 Your current disk quotas are:
