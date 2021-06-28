@@ -1,4 +1,5 @@
-## Crus installation
+## Crux installation
+Please refer to [this page](https://github.com/joshuayuanlab151/proteomics_analysis/wiki/Percolator-with-sqt#install-crux)
 
 ## Upload file to HPRC
 ```bash
