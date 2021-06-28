@@ -13,6 +13,7 @@ $SCRATCH/software/crux-4.0.Linux.x86_64/bin/crux -h
 ```
 If you see the manual page, it is ready to run!
 
+### run Percolator
 Percolator program on Crux can take different types of formats from search results, including PIN, SQT, pepXML, or Crux tab-delimited text. [crux percolator manual](http://crux.ms/commands/percolator.html)
 
 We can use the `.sqt` file output from ProLuCID for percolator.
