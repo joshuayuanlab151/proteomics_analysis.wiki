@@ -1,3 +1,18 @@
+### Install Crux
+Go to: http://crux.ms/download.html. Choose `Linux 64 bit binaries`. Scroll down to Step 3, Click below to agree to Licenses and get Crux.
+
+Transfer the zip file to your `$SCRATCH` folder and unzip it as:
+```bash
+unzip crux-4.0.Linux.x86_64.zip
+``` 
+The program is in `$SCRATCH/crux-4.0.Linux.x86_64/bin`.
+
+Test if it can run:
+```bash
+$SCRATCH/crux-4.0.Linux.x86_64/bin/crux -h
+```
+If you see the manual page, it is ready to run!
+
 Percolator program on Crux can take different types of formats from search results, including PIN, SQT, pepXML, or Crux tab-delimited text. [crux percolator manual](http://crux.ms/commands/percolator.html)
 
 We can use the `.sqt` file output from ProLuCID for percolator.
