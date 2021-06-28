@@ -1,15 +1,15 @@
 ### Install Crux
 Go to: http://crux.ms/download.html. Choose `Linux 64 bit binaries`. Scroll down to Step 3, Click below to agree to Licenses and get Crux.
 
-Transfer the zip file to your `$SCRATCH` folder and unzip it as:
+Transfer the zip file to your `$SCRATCH/software` folder and unzip it as:
 ```bash
 unzip crux-4.0.Linux.x86_64.zip
 ``` 
-The program is in `$SCRATCH/crux-4.0.Linux.x86_64/bin`.
+The program is in `$SCRATCH/software/crux-4.0.Linux.x86_64/bin`.
 
 Test if it can run:
 ```bash
-$SCRATCH/crux-4.0.Linux.x86_64/bin/crux -h
+$SCRATCH/software/crux-4.0.Linux.x86_64/bin/crux -h
 ```
 If you see the manual page, it is ready to run!
 
