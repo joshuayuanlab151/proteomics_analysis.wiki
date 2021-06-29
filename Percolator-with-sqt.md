@@ -56,3 +56,37 @@ These percolator output files will be generated.
 
 We use `percolator.target.psms.txt` for [spectral count](https://github.com/joshuayuanlab151/proteomics_analysis/wiki/Spectral-count).      
 
+
+Let's write it into a batch script to integrate the above steps and process all files at once:
+```bash
+#!/bin/bash
+##ENRONMENT SETTINGS; CHANGE WITH CAUTION
+#SBATCH --export=NONE                #Do not propagate environment
+#SBATCH --get-user-env=L             #Replicate login environment
+
+##NECESSARY JOB SPECIFICATIONS
+#SBATCH --job-name=TideSearch       #Set the job name to "JobExample1"
+#SBATCH --time=02:00:00              #Set the wall clock limit to 2hr
+#SBATCH --ntasks=1                   #Request 1 task
+#SBATCH --mem=8G                  #Request 8G per node
+#SBATCH --output=out.%j      #Send stdout/err to "out.[jobID]"
+
+cd $SCRATCH/to/your/project/folder/
+
+for dir in /path/to/your/folders/with/sqt
+do
+BASE=$(basename $dir)
+echo $BASE
+
+mkdir percolator/$BASE
+
+$SCRATCH/software/crux-4.0.Linux.x86_64/bin/crux make-pin $dir/*sqt --overwrite T --decoy-prefix decoy_ --output-dir percolator/$BASE # convert sqt to tab file
+
+sed 's/nan\t/0\t/g' percolator/$BASE/make-pin.pin > percolator/$BASE/make-pin-fixed.pin # change 'nan' to '0', otherwise percolator will have problem
+
+# run percolator
+$SCRATCH/software/crux-4.0.Linux.x86_64/bin/crux percolator --search-input concatenated --overwrite T --decoy-prefix decoy_ --output-dir percolator/$BASE percolator/$BASE/make-pin-fixed.pin 
+
+done
+```
+**Important Note:** Use `--decoy-prefix your_decoy_prerix` to indicate the reverse/decoy sequences. It should be the name in your sequence headers. 
