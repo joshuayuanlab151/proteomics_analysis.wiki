@@ -110,3 +110,39 @@ When it runs, it prints out this information on your screen:
 ......
 ```
 And you will find your raw files are successfully converted to mzML format in the `mzML` folder! 
+
+## convert raw format to ms2
+The above program only converts raw file into `mzML` or `mgf` formats. ProLuCID prefers to use `ms2`. Here we use another program [raw2ms](https://www.pepchem.org/download/converter.html). 
+
+Download the program:
+```bash
+cd /your/software/folder
+wget http://pepchem.org/Bathy_Home/Download_files/raw2ms_osx_0.85.zip
+# unzip file
+unzip raw2ms_osx_0.85.zip
+# you see the file as 'raw2ms_osx_0.85'. Then we need to make it executable:
+chmod u+x raw2ms_osx_0.85
+```
+Now, the file name turns green when you list the file with `ls`. You can also do 
+```bash
+ls -l
+```
+"-rwxrwxr-x" should show in the beginning of the line of file `raw2ms_0.85_x64`. Now it means it is executable.
+
+To convert raw file into ms2, do:
+```bash
+cd /your/data/folder
+/path/to/raw2ms_0.85_x64 your_raw_file # replace your_raw_file with the raw file name
+```
+
+To run all raw files as once:
+```bash
+for file in /your/data/folder/*raw
+do
+/path/to/raw2ms_0.85_x64 $file
+done
+```
+Both ms1 and ms2 are output. Then we need to delete all ms1 format files:
+```bash
+rm *ms1
+```
