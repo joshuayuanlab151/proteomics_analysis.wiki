@@ -65,10 +65,14 @@ cd $SCRATCH/projects/Irpex_proteome/analysis_June16-2021
 module load Java # the running nodes don't have java automatcially, need to set it up first.
 
 java -Xmx500M -jar $SCRATCH/software/prolucid13/ProLuCID1_3.jar \
-$SCRATCH/projects/Irpex_proteome/data/12142020-cnf-1/ms2/ \ # the directory of ms2 files
-./search.xml \ # the setting files with database path and setting parameters
-20 # the number of threads
+$SCRATCH/projects/Irpex_proteome/data/12142020-cnf-1/ms2/ \
+./search.xml \ 
+20 
 ```
+`$SCRATCH/projects/Irpex_proteome/data/12142020-cnf-1/ms2/` - the directory of ms2 files.       
+`./search.xml` - the setting files with database path and setting parameters. Make sure the fasta file path is correct, and other parameters can be adjusted if needed.         
+`20` - the number of threads.
+
 I got a problem on the threads. Although I requsted 20 tasks, it sometimes uses 20 threads, and sometimes uses 4 or 8 or even 1 thread. Need to check the stdout file to make sure it runs on the desired cores. It will takes more than 24 hours if runs on 1 core. Once I found not enough cores used by the job, I cancel it with `scancel out.jobID` and resubmit the job to make sure it uses the right number of threads.
 
 One user can submit at most 8 batch jobs at once as long as the SU is enough.
