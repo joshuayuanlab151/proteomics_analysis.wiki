@@ -43,7 +43,7 @@ Let's create a `tide_search.batch` file, and put in the following scripts.
 
 cd $SCRATCH/analysis_June21/1_search
 
-$SCARTCH/software/crux-4.0.Linux.x86_64/bin/crux tide-search \
+$SCRATCH/software/crux-4.0.Linux.x86_64/bin/crux tide-search \
 --compute-sp T \
 --concat T \
 --precursor-window 50 \
