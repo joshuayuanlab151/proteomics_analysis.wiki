@@ -115,4 +115,4 @@ And you will find your raw files are successfully converted to mzML format in th
 The above program only converts raw file into `mzML` or `mgf` formats. ProLuCID prefers to use `ms2`. We used RawConverter: http://fields.scripps.edu/rawconv/ on Windows system. 
 
 Optional: 
-**Convert mzML to ms2 with OpenMS FileConverter**
+**Convert ms2 to mzML with OpenMS FileConverter**
