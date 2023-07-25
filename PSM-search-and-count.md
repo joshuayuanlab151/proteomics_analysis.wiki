@@ -20,18 +20,40 @@ If you need to transfer many runs and samples, the TAMU HPRC manual page recomme
 rsync -a /path/to/your/data/ username@terra.tamu.edu:/path/of/hprc/data/folder
 ```
 ## Peptide identification
-### Build database index
+### Download protein sequence database
 Get the database file from shared google drive, and use the same way to transfer the HPRC location:
 ```bash
 cd $SCRATCH/your/project/folder/
 mkdir database
 scp /path/to/database/PSM.fasta username@terra.tamu.edu:/path/of/hprc/database/folder
 ```
-You also need to put universal contaminant protein databases in following the instructions in here:
+You also need to put universal contaminant protein databases in following the instructions in here:https://github.com/joshuayuanlab151/proteomics_analysis/wiki/Database-preparation#get-contaminant-sequence
+
+### Build database index
+Both PSM database and the contaminant database should be included. We concatenate them:
 ```bash
-$SCRATCH/software/crux-4.0.Linux.x86_64/bin/crux tide-index --decoy-format protein-reverse ../database/11801db_cont.fasta IndexFile --overwrite T --mods-spec C+57.02146
+cd database
+cat PSM.fasta contaminants.fasta > PSM_cont.fasta
+```
+Generate database index
+```bash
+cd database
+$SCRATCH/software/crux-4.0.Linux.x86_64/bin/crux tide-index --decoy-format protein-reverse PSM_cont.fasta PSM_idx --overwrite T --mods-spec C+57.02146
 ```
 It takes a few seconds. 
+
+### Convert Thermo raw file
+Crux does not take raw file, we have to transfer the file into mzML format. Here is the instruction to install and convert the file, I simply put here my conversion command here:
+```bash
+cd rawdata
+unzip PSM.zip # this command decompress the zip file into a folder, which contain the 13 gradians raw file
+cd PSM # edit the folder name to match your real folder
+mkdir mzML
+mono /scratch/user/jialiyu/software/ThermoRawParser1.4.2/ThermoRawFileParser.exe -d=./ -o=mzML -f=2
+```
+You should get all raw files convert into mzML and save in the mzML folder. A good run normally have MS scan at ~ 30,000.
+
+Now, we have data and database ready, we can run the search and count proteins. 
 
 HPRC login node will not run jobs that require large memory or runtime > 1 hour. We write a batch job script and submit to batch system. Please follow [this instruction](https://hprc.tamu.edu/wiki/Terra:Batch_Processing_SLURM).
 
@@ -45,36 +67,42 @@ Let's create a `tide_search.batch` file, and put in the following scripts.
 
 ##NECESSARY JOB SPECIFICATIONS
 #SBATCH --job-name=TideSearch       #Set the job name to "JobExample1"
-#SBATCH --time=05:00:00              #Set the wall clock limit to 1hr and 30min
+#SBATCH --time=01:30:00              #Set the wall clock limit to 1hr and 30min
 #SBATCH --ntasks=1                   #Request 1 task
 #SBATCH --mem=8G                  #Request 8G per node
 #SBATCH --output=out.%j      #Send stdout/err to "out.[jobID]"
 
-cd $SCRATCH/analysis_June21/1_search
+output_folder="put your output folder name"
 
 $SCRATCH/software/crux-4.0.Linux.x86_64/bin/crux tide-search \
 --compute-sp T \
 --concat T \
---precursor-window 50 \
+--overwrite T \
+--precursor-window 100 \
 --mz-bin-width 1.0005079 \
---output-dir search_out ../../data/*ms2 ../IndexFile
+--isotope-error 1,2 \
+--spectrum-parser mstoolkit \
+--output-dir $output_folder path/to/mzML/*mzML path/to/PSM_idx
 ```
 Submit the batch job:
 ```bash
 sbatch tide_search.batch
 ```
-This step takes 2.5 - 3 hours for a database with 2500+ proteins. Here I am testing it in 1 thread, crux let you input the number of threads you want to use by `--num-threads [integer]`. More threads will speed up the job.
+This step takes less than 10 min.
 
-When using default `--mz-bin-width 0.02` for high-resolution MS/MS spectra, it outputs very few target PSMs with the default threshold. Then I found a suggestion on google discussion group: https://groups.google.com/g/crux-users/c/ro_QyFTYaPk/m/duwMxR6jBAAJ. It recommend change `--mz-bin-width` to 1.0005079 for low resolution spectra. And it worked better with the new parameter.
-
-### Percolator
+### Filtering spectra matches
 Percolator is a semi-supervised machine learning approach to identify the target PSM from the target-decoy database. Crux integrated the percolator into their program and directly takes tide-search results as input.
 ```bash
-cd search_out
+cd path/to/output/folder
 $SCRATCH/software/crux-4.0.Linux.x86_64/bin/crux percolator --test-fdr 0.1 --train-fdr 0.1 --search-input concatenated --overwrite T --output-dir ./ tide-search.txt
 ```
-This takes about 5 mins.
+This takes about 3 mins.
 
-**Crux percolator can also take `.sqt` files output from ProLuCID**
+### Count proteins
+We use the spectral-count function in crux to get the raw protein counts from the percolator:
+```bash
+$SCRATCH/software/crux-4.0.Linux.x86_64/bin/crux spectral-counts percolator.target.psms.txt --output-dir ./ --measure RAW --protein-database /path/to.database/PSM_cont.fasta --overwrite T --threshold 0.1
+```
 
-Follow this documentation to run percolator with ProluCID results: [[Percolator with sqt]].
+The protein counts should be output in file `spectral-counts.target.txt`. You can see how many proteins are identified in from this run, and how many times the protein appears in this run. For a good run, the highest protein count should > 100, and it could identify > 10 proteins from the PSM database. 
+
