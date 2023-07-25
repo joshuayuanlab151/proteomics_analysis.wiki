@@ -43,7 +43,9 @@ $SCRATCH/software/crux-4.0.Linux.x86_64/bin/crux tide-index --decoy-format prote
 It takes a few seconds. 
 
 ### Convert Thermo raw file
-Crux does not take raw file, we have to transfer the file into mzML format. Here is the instruction to install and convert the file, I simply put here my conversion command here:
+Crux does not take raw file, we have to transfer the file into mzML format. Here is the instruction to install and convert the file https://github.com/joshuayuanlab151/proteomics_analysis/wiki/Converting-MS-file-formats.
+
+ I simply put here my conversion command here:
 ```bash
 cd rawdata
 unzip PSM.zip # this command decompress the zip file into a folder, which contain the 13 gradians raw file
@@ -104,5 +106,5 @@ We use the spectral-count function in crux to get the raw protein counts from th
 $SCRATCH/software/crux-4.0.Linux.x86_64/bin/crux spectral-counts percolator.target.psms.txt --output-dir ./ --measure RAW --protein-database /path/to.database/PSM_cont.fasta --overwrite T --threshold 0.1
 ```
 
-The protein counts should be output in file `spectral-counts.target.txt`. You can see how many proteins are identified in from this run, and how many times the protein appears in this run. For a good run, the highest protein count should > 100, and it could identify > 10 proteins from the PSM database. 
+The protein counts should be output in file `spectral-counts.target.txt`. You can see how many proteins are identified from this run, and how many times the protein appears in this run. For a good run, the highest protein count should > 100, and it could identify > 10 proteins from the PSM database. 
 
