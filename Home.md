@@ -22,6 +22,7 @@ Welcome to the proteomics_analysis wiki!
 
 [[Spectra search with ProLuCID]]
 
+[[PSM search and count]]
 
 ### Target identification
 [[Percolator]]
