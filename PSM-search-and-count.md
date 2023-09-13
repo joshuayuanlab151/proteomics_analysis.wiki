@@ -77,7 +77,7 @@ Let's create a `tide_search.batch` file, and put in the following scripts.
 
 output_folder="put your output folder name"
 
-$SCRATCH/software/crux-4.0.Linux.x86_64/bin/crux tide-search \
+/scratch/group/biosynlab/software/crux-4.1.Linux.x86_64/bin/crux tide-search \
 --compute-sp T \
 --concat T \
 --overwrite T \
@@ -97,14 +97,14 @@ This step takes less than 10 min.
 Percolator is a semi-supervised machine learning approach to identify the target PSM from the target-decoy database. Crux integrated the percolator into their program and directly takes tide-search results as input.
 ```bash
 cd path/to/output/folder
-$SCRATCH/software/crux-4.0.Linux.x86_64/bin/crux percolator --test-fdr 0.1 --train-fdr 0.1 --search-input concatenated --overwrite T --output-dir ./ tide-search.txt
+/scratch/group/biosynlab/software/crux-4.1.Linux.x86_64/bin/crux percolator --test-fdr 0.1 --train-fdr 0.1 --search-input concatenated --overwrite T --output-dir ./ tide-search.txt
 ```
 This takes about 3 mins.
 
 ### Count proteins
 We use the spectral-count function in crux to get the raw protein counts from the percolator:
 ```bash
-$SCRATCH/software/crux-4.0.Linux.x86_64/bin/crux spectral-counts percolator.target.psms.txt --output-dir ./ --measure RAW --protein-database /path/to.database/PSM_cont.fasta --overwrite T --threshold 0.1
+/scratch/group/biosynlab/software/crux-4.1.Linux.x86_64/bin/crux spectral-counts percolator.target.psms.txt --output-dir ./ --measure RAW --protein-database /path/to.database/PSM_cont.fasta --overwrite T --threshold 0.1
 ```
 
 The protein counts should be output in file `spectral-counts.target.txt`. You can see how many proteins are identified from this run, and how many times the protein appears in this run. For a good run, the highest protein count should > 100, and it could identify > 10 proteins from the PSM database. 
