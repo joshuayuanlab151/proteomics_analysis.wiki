@@ -51,6 +51,7 @@ cd rawdata
 unzip PSM.zip # this command decompress the zip file into a folder, which contain the 13 gradians raw file
 cd PSM # edit the folder name to match your real folder
 mkdir mzML
+module load Mono
 mono /scratch/user/jialiyu/software/ThermoRawParser1.4.2/ThermoRawFileParser.exe -d=./ -o=mzML -f=2
 ```
 You should get all raw files convert into mzML and save in the mzML folder. A good run normally have MS scan at ~ 30,000.
