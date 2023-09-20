@@ -38,7 +38,7 @@ cat PSM.fasta contaminants.fasta > PSM_cont.fasta
 Generate database index
 ```bash
 cd database
-$SCRATCH/software/crux-4.0.Linux.x86_64/bin/crux tide-index --decoy-format protein-reverse PSM_cont.fasta PSM_idx --overwrite T --mods-spec C+57.02146
+/scratch/group/biosynlab/software/crux-4.1.Linux.x86_64/bin/crux tide-index --decoy-format protein-reverse PSM_cont.fasta PSM_idx --overwrite T --mods-spec C+57.02146
 ```
 It takes a few seconds. 
 
@@ -52,31 +52,14 @@ unzip PSM.zip # this command decompress the zip file into a folder, which contai
 cd PSM # edit the folder name to match your real folder
 mkdir mzML
 module load Mono
-mono /scratch/user/jialiyu/software/ThermoRawParser1.4.2/ThermoRawFileParser.exe -d=./ -o=mzML -f=2
+mono /scratch/group/biosynlab/software/ThermoRawParser1.4.2/ThermoRawFileParser.exe -d=./ -o=mzML -f=2
 ```
 You should get all raw files convert into mzML and save in the mzML folder. A good run normally have MS scan at ~ 30,000.
 
 Now, we have data and database ready, we can run the search and count proteins. 
 
-HPRC login node will not run jobs that require large memory or runtime > 1 hour. We write a batch job script and submit to batch system. Please follow [this instruction](https://hprc.tamu.edu/wiki/Terra:Batch_Processing_SLURM).
-
-Let's create a `tide_search.batch` file, and put in the following scripts.
 ### Tide-search
 ```bash
-#!/bin/bash
-##ENRONMENT SETTINGS; CHANGE WITH CAUTION
-#SBATCH --export=NONE                #Do not propagate environment
-#SBATCH --get-user-env=L             #Replicate login environment
-
-##NECESSARY JOB SPECIFICATIONS
-#SBATCH --job-name=TideSearch       #Set the job name to "JobExample1"
-#SBATCH --time=01:30:00              #Set the wall clock limit to 1hr and 30min
-#SBATCH --ntasks=1                   #Request 1 task
-#SBATCH --mem=8G                  #Request 8G per node
-#SBATCH --output=out.%j      #Send stdout/err to "out.[jobID]"
-
-output_folder="put your output folder name"
-
 /scratch/group/biosynlab/software/crux-4.1.Linux.x86_64/bin/crux tide-search \
 --compute-sp T \
 --concat T \
@@ -87,11 +70,8 @@ output_folder="put your output folder name"
 --spectrum-parser mstoolkit \
 --output-dir $output_folder path/to/mzML/*mzML path/to/PSM_idx
 ```
-Submit the batch job:
-```bash
-sbatch tide_search.batch
-```
-This step takes less than 10 min.
+
+This step takes less than 1 min.
 
 ### Filtering spectra matches
 Percolator is a semi-supervised machine learning approach to identify the target PSM from the target-decoy database. Crux integrated the percolator into their program and directly takes tide-search results as input.
@@ -99,7 +79,7 @@ Percolator is a semi-supervised machine learning approach to identify the target
 cd path/to/output/folder
 /scratch/group/biosynlab/software/crux-4.1.Linux.x86_64/bin/crux percolator --test-fdr 0.1 --train-fdr 0.1 --search-input concatenated --overwrite T --output-dir ./ tide-search.txt
 ```
-This takes about 3 mins.
+This takes about 1 min.
 
 ### Count proteins
 We use the spectral-count function in crux to get the raw protein counts from the percolator:
