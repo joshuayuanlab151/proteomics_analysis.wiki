@@ -68,8 +68,14 @@ Now, we have data and database ready, we can run the search and count proteins.
 --mz-bin-width 1.0005079 \
 --isotope-error 1,2 \
 --spectrum-parser mstoolkit \
---output-dir $output_folder path/to/mzML/*mzML path/to/PSM_idx
+--output-dir $output_folder \
+$/path/to/mzML/*mzML $/path/to/PSM_idx
 ```
+**Note!** Three parameters started with $ need to be modified:
+- $output_folder: a new folder you want to put the output file
+- $/path/to/mzML/*mzML: the absolute path to all your mzML files
+- $/path/to/PSM_idx: the absolute path to the database index folder created in the previous steps
+
 
 This step takes less than 1 min.
 
@@ -84,8 +90,10 @@ This takes about 1 min.
 ### Count proteins
 We use the spectral-count function in crux to get the raw protein counts from the percolator:
 ```bash
-/scratch/group/biosynlab/software/crux-4.1.Linux.x86_64/bin/crux spectral-counts percolator.target.psms.txt --output-dir ./ --measure RAW --protein-database /path/to.database/PSM_cont.fasta --overwrite T --threshold 0.1
+/scratch/group/biosynlab/software/crux-4.1.Linux.x86_64/bin/crux spectral-counts percolator.target.psms.txt --output-dir ./ --measure RAW --protein-database $/path/to.database/PSM_cont.fasta --overwrite T --threshold 0.1
 ```
+**Note!** One parameter needs to be modified.
+- $/path/to.database/PSM_cont.fasta: absolute path to the PSM database fasta file with contamination sequences
 
 The protein counts should be output in file `spectral-counts.target.txt`. You can see how many proteins are identified from this run, and how many times the protein appears in this run. For a good run, the highest protein count should > 100, and it could identify > 10 proteins from the PSM database. 
 
