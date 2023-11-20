@@ -114,5 +114,12 @@ And you will find your raw files are successfully converted to mzML format in th
 ## convert raw format to ms2
 The above program only converts raw file into `mzML` or `mgf` formats. ProLuCID prefers to use `ms2`. We used RawConverter: http://fields.scripps.edu/rawconv/ on Windows system. 
 
+## Convert mzML to mzXML
+ProLuCID can use mzXML instead of MS2. OpenMS has trouble converting mzML into the right MS2, but mzXML is correct. 
+```bash
+module load OpenMS
+FileConverter -in /path/to/input/MSfile.mzML -out /path/to/output/MSfile.mzXML
+```
+
 Optional: 
 **Convert ms2 to mzML with OpenMS FileConverter**
