@@ -48,6 +48,7 @@ $SCRATCH/software/crux-4.0.Linux.x86_64/bin/crux tide-search \
 --concat T \
 --precursor-window 50 \
 --mz-bin-width 1.0005079 \
+--spectrum-parser mstoolkit \
 --output-dir search_out ../../data/*ms2 ../IndexFile
 ```
 Submit the batch job:
